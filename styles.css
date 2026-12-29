@@ -137,6 +137,8 @@ footer { padding: 22px 0 38px; border-top: 1px solid var(--line); color: var(--m
   .skills { grid-template-columns: 1fr; }
 }
 @media print {
+  @page { size: A4; margin: 10mm; }
+
   :root, [data-theme="light"] {
     color-scheme: light;
     --bg: #fff;
@@ -148,14 +150,44 @@ footer { padding: 22px 0 38px; border-top: 1px solid var(--line); color: var(--m
     --line: #d6ddd7;
     --shadow: none;
   }
-  body { background: #fff; font-size: 10pt; }
-  .shell { width: 100%; }
+  body { background: #fff; font-size: 8.5pt; line-height: 1.3; }
+  .shell { width: 100%; margin: 0; }
   .toolbar, nav, .actions { display: none; }
-  .hero { padding: 0 0 20px; }
-  h1 { font-size: 38pt; }
-  main { grid-template-columns: 1fr; padding: 22px 0; }
-  section { margin-bottom: 24px; }
-  .entry, .project, .skill-group { break-inside: avoid; padding: 13px; }
+  .hero { display: block; padding: 0 0 8px; margin-bottom: 8px; }
+  .eyebrow { margin-bottom: 3px; font-size: 7pt; }
+  h1 { font-size: 28pt; }
+  .headline { margin-top: 4px; font-size: 10pt; }
+  .contacts { gap: 5px 15px; margin-top: 7px; font-size: 8pt; }
+  main { display: block; padding: 0; }
+  .content {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    grid-template-areas:
+      "profile profile"
+      "experience projects"
+      "education projects"
+      "skills skills";
+    gap: 8px 12px;
+  }
+  #profile { grid-area: profile; }
+  #experience { grid-area: experience; }
+  #projects { grid-area: projects; }
+  #education { grid-area: education; }
+  #skills { grid-area: skills; }
+  section { min-width: 0; margin: 0; break-inside: avoid; }
+  .section-kicker { margin-bottom: 2px; font-size: 6.5pt; }
+  h2 { margin-bottom: 4px; font-size: 11pt; }
+  h3 { font-size: 8.5pt; }
+  .intro { font-size: 8.5pt; }
+  .entry, .project, .skill-group { break-inside: avoid; padding: 7px 8px; border-radius: 6px; box-shadow: none; }
+  .entry + .entry, .project + .project { margin-top: 5px; }
+  .meta, .project-top a { font-size: 7pt; }
+  .entry p, .project p { margin-top: 3px; }
+  .tags { gap: 3px; margin-top: 5px; }
+  .tag { padding: 2px 5px; font-size: 6.5pt; }
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .skill-group h3 { margin-bottom: 3px; font-size: 7.5pt; }
+  .skill-group p { font-size: 7pt; }
   a { text-decoration: none; }
-  footer { padding: 12px 0; }
+  footer { padding: 6px 0 0; }
 }
